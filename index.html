@@ -28,12 +28,47 @@ tr.os-montagem td:first-child{box-shadow:inset 3px 0 0 #60a5fa}
 .estGrid td.ed:hover{background:rgba(251,191,36,.16);color:#fbbf24}
 .estGrid td.adj{box-shadow:inset 0 -2px 0 rgba(251,191,36,.6)}
 .estpop{position:fixed;z-index:70;width:190px;background:#101014;border:2px solid #fbbf24;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 40px -10px rgba(0,0,0,.8)}
-.corlnk{cursor:pointer;border-bottom:1px dashed rgba(251,191,36,.6)}.corlnk:hover{color:#fbbf24}
-.corx{margin-left:8px;opacity:.55;vertical-align:middle}.corx:hover{opacity:1}
-.ebg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
-.ebc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;border:1px solid var(--line,#2a2a33);border-radius:12px;cursor:pointer;position:relative;min-height:74px}
-.ebc input{position:absolute;opacity:0;pointer-events:none}.ebc b{font-size:15px}.ebc .cur{font-size:12px;opacity:.65}.ebc .nw{font-size:13px;font-weight:700;color:#fbbf24;min-height:16px}
-.ebc.on{border-color:#fbbf24;background:rgba(251,191,36,.1)}
+.estGrid td.corc{padding:0;position:relative;transition:background .18s,border-color .18s,box-shadow .18s}
+.corb{all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 40px 10px 12px;cursor:pointer;font:inherit;font-size:14px;font-weight:600;color:var(--fg);transition:color .18s}
+.corb:focus-visible{outline:2px solid #fbbf24;outline-offset:-2px;border-radius:8px}
+.estGrid td.corc:hover,.estGrid td.corc:focus-within{background:linear-gradient(135deg,rgba(251,191,36,.22),rgba(251,191,36,.08));border-color:rgba(251,191,36,.7);box-shadow:0 0 0 3px rgba(251,191,36,.12),0 8px 22px -10px rgba(251,191,36,.7)}
+.estGrid td.corc:hover .corb,.estGrid td.corc:focus-within .corb{color:#fbbf24}
+.corx{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:26px;height:26px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--fg-3);opacity:0;cursor:pointer;transition:opacity .18s,background .18s,color .18s}
+.corx svg{width:15px;height:15px}
+.estGrid td.corc:hover .corx,.estGrid td.corc:focus-within .corx{opacity:.8}
+.corx:hover{background:rgba(255,69,58,.16);color:#ff6961;opacity:1!important}
+@media (hover:none){.corx{opacity:.55}}
+.ebm{display:flex;flex-direction:column;gap:16px}
+.eb0{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}.eb0 b{font-size:20px;font-weight:700;letter-spacing:-.01em}.eb0 span{font-size:13px;color:var(--fg-3)}
+.ebmode{align-self:center}
+.ebq{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px;border-radius:18px;background:rgba(255,255,255,.04)}
+.ebq>span{font-size:12px;color:var(--fg-3)}
+.ebq input{all:unset;box-sizing:border-box;width:100%;text-align:center;font-size:44px;font-weight:700;line-height:1.1;color:#fbbf24;font-variant-numeric:tabular-nums;caret-color:#fbbf24;-moz-appearance:textfield}
+.ebq input::-webkit-inner-spin-button,.ebq input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.ebq input::placeholder{color:rgba(255,255,255,.18)}
+.ebp{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.ebp button{border:0;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;background:rgba(255,255,255,.07);color:var(--fg);cursor:pointer;transition:background .15s,color .15s}
+.ebp button:hover{background:rgba(251,191,36,.2);color:#fbbf24}
+.ebh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:-4px}
+.ebh .t{font-size:13px;color:var(--fg-3)}.ebh .l{display:flex;gap:14px}
+.ebh button{all:unset;cursor:pointer;font-size:13px;font-weight:600;color:#fbbf24;opacity:.9}.ebh button:hover{opacity:1;text-decoration:underline}
+.ebg{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px}
+.ebc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:58px;border-radius:14px;background:rgba(255,255,255,.05);border:1.5px solid transparent;cursor:pointer;position:relative;user-select:none;transition:background .15s,border-color .15s,transform .1s}
+.ebc:hover{border-color:rgba(251,191,36,.5)}.ebc:active{transform:scale(.96)}
+.ebc input{position:absolute;opacity:0;pointer-events:none}
+.ebc b{font-size:16px;font-weight:700;line-height:1.1}
+.ebc .sub{font-size:12px;color:var(--fg-3);font-variant-numeric:tabular-nums;min-height:15px}
+.ebc.on{background:#fbbf24;border-color:#fbbf24}.ebc.on b,.ebc.on .sub{color:#1a1204}.ebc.on .sub{font-weight:700}
+.ebg.t{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+.ebi{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:14px;background:rgba(255,255,255,.05);border:1.5px solid transparent;transition:background .15s,border-color .15s}
+.ebi:focus-within{border-color:rgba(251,191,36,.6)}
+.ebi.on{background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.55)}
+.ebi .r{display:flex;justify-content:space-between;align-items:baseline}.ebi b{font-size:16px;font-weight:700}
+.ebi .sub{font-size:12px;color:var(--fg-3);font-variant-numeric:tabular-nums}.ebi.on .sub{color:#fbbf24;font-weight:700}
+.ebi input{all:unset;box-sizing:border-box;width:100%;text-align:center;font-size:18px;font-weight:600;padding:6px 4px;border-radius:9px;background:rgba(0,0,0,.35);font-variant-numeric:tabular-nums;caret-color:#fbbf24;-moz-appearance:textfield}
+.ebi input::-webkit-inner-spin-button,.ebi input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.ebi input::placeholder{color:rgba(255,255,255,.2)}
+.ebs{text-align:center;font-size:14px;color:var(--fg-3)}.ebs b{color:#fbbf24;font-weight:700}
 .estpop input{text-align:center;font-size:16px;font-weight:600}
 .estpop .btn{justify-content:center;background:var(--grad);color:#fff;border:0;text-transform:uppercase;letter-spacing:.04em;font-weight:700;font-size:12px}
 .estfab{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
@@ -1553,7 +1588,7 @@ V.estoque=()=>{
   if(!cur.linhas.length)grade=`<div class="glass empty">Nenhuma cor de ${esc(cur.p.nome)} nesta unidade ainda.${ed?' Use "Adicionar cor" para dar entrada manual.':''}</div>`;
   else{
     const col={};SZ.forEach(n=>col[n]=0);
-    const rows=cur.linhas.map(c=>`<tr><td>${ed?`<span class="corlnk" data-act="estCor" data-p="${cur.p.id}" data-c="${esc(c.nome)}" data-e="${est}" title="Clique para adicionar estoque em massa">${esc(c.nome)}</span><button type="button" class="ib del corx" aria-label="Excluir a cor ${esc(c.nome)}" title="Excluir cor" data-act="estDelCor" data-p="${cur.p.id}" data-c="${esc(c.nome)}" data-e="${est}">${ic('trash')}</button>`:esc(c.nome)}</td>${SZ.map(n=>{const q=valEst(c,n);col[n]+=q;const aj=c.adj[n];
+    const rows=cur.linhas.map(c=>`<tr><td class="${ed?'corc':''}">${ed?`<button type="button" class="corb" data-act="estCor" data-p="${cur.p.id}" data-c="${esc(c.nome)}" data-e="${est}" title="Adicionar estoque">${esc(c.nome)}</button><button type="button" class="corx" aria-label="Excluir a cor ${esc(c.nome)}" title="Excluir cor" data-act="estDelCor" data-p="${cur.p.id}" data-c="${esc(c.nome)}" data-e="${est}">${ic('trash')}</button>`:esc(c.nome)}</td>${SZ.map(n=>{const q=valEst(c,n);col[n]+=q;const aj=c.adj[n];
       return `<td class="${q?'':'z'} ${ed?'ed':''} ${aj?'adj':''}" ${ed?`data-act="estCell" data-p="${cur.p.id}" data-c="${esc(c.nome)}" data-n="${n}" data-e="${est}" data-v="${q}"`:''} ${aj?`title="Ajuste no estoque (${aj>0?'+':''}${aj}): entrada manual, transferência ou baixa"`:''}>${q?ni(q):'·'}</td>`}).join('')}<td class="tot">${ni(totEst(c))}</td></tr>`).join('');
     grade=`<div class="glass"><div class="row between" style="margin-bottom:10px;flex-wrap:wrap"><b>${esc(cur.p.nome)} · ${est==='corte'?'Estoque de corte':'Estoque de sapatilha'}</b><span class="row" style="gap:12px"><span class="sm muted">${cur.linhas.length} cor(es) · ${ni(cur.total)} pç · ${unAtual()==='ALL'?'todas as unidades':esc(unNome(unAtual()))}</span>${ed?`<button class="btn sm" data-act="estTransf">${ic('truck')}Transferir</button><button class="btn sm" data-act="estNovaCor">${ic('plus')}Adicionar cor</button>`:''}</span></div>
     <div class="estWrap"><table class="estGrid"><thead><tr><th>Cor \ Numeração</th>${SZ.map(n=>`<th>${n}</th>`).join('')}<th>Total</th></tr></thead><tbody>${rows}</tbody>
@@ -1647,20 +1682,36 @@ Object.assign(A,{
     const i=$('#ef input');if(i){i.focus();i.select()}
   },
   estCor(d){
-    const SZ=szDesc(),R=estoqueCalc([unAtual()]),m=R[d.e][+d.p],c=m&&m.get(corKey(d.c)),p=prodDe(+d.p);
+    const SZ=szDesc(),R=estoqueCalc([unAtual()]),m=R[d.e][+d.p],c=m&&m.get(corKey(d.c)),p=prodDe(+d.p),md=ui.ebMode==='t'?'t':'a';
     ui.eb={p:+d.p,c:d.c,e:d.e};
-    modal('Adicionar estoque · '+(p?p.nome:'')+' · '+d.c,`<p class="sm muted">Marque as numerações, digite quanto <b>adicionar</b> em cada uma e confirme. O sistema soma ao que já existe.</p>
-     <div class="row" style="gap:10px;flex-wrap:wrap"><label class="f" style="min-width:150px">Quantidade a adicionar<input name="qtd" type="number" min="1" inputmode="numeric" data-eb="q" required></label>
-     <button type="button" class="btn sm" data-act="ebAll" data-v="1">Marcar todas</button><button type="button" class="btn sm" data-act="ebAll" data-v="0">Limpar</button><button type="button" class="btn sm" data-act="ebAll" data-v="2">Só as que têm estoque</button></div>
-     <div class="ebg">${SZ.map(n=>{const q=c?valEst(c,n):0;return `<label class="ebc"><input type="checkbox" name="n" value="${n}" data-eb="c" data-cur="${q}"><b>${n}</b><span class="cur">${q?ni(q):'·'}</span><span class="nw"></span></label>`}).join('')}</div>`,'Adicionar',fd=>{
-      const q=parseInt(fd.get('qtd'))||0,ns=fd.getAll('n').map(Number);
-      if(q<1){toast('Informe a quantidade a adicionar.');return false}
-      if(!ns.length){toast('Marque pelo menos uma numeração.');return false}
-      const b=ui.eb,R2=estoqueCalc([unAtual()]),m2=R2[b.e][b.p],c2=m2&&m2.get(corKey(b.c));
-      ns.forEach(n=>salvaEst(b.p,b.c,n,b.e,(c2?valEst(c2,n):0)+q,true));
-      commit('Entrada: +'+ni(q)+' em '+ns.length+' numeração(ões) de '+((prodDe(b.p)||{}).nome||'')+' '+b.c+' ('+ni(q*ns.length)+' pç).',true);
+    const cur=n=>c?valEst(c,n):0;
+    modal('Adicionar estoque',`<div class="ebm"><input type="hidden" name="mode" value="${md}">
+     <div class="eb0"><b>${esc(d.c)}</b><span>${esc(p?p.nome:'')} · Estoque de ${d.e==='corte'?'corte':'sapatilha'}</span></div>
+     <div class="seg ebmode" role="tablist"><button type="button" role="tab" class="${md==='a'?'on':''}" data-act="ebMode" data-v="a">Mesma quantidade</button><button type="button" role="tab" class="${md==='t'?'on':''}" data-act="ebMode" data-v="t">Numeração por numeração</button></div>
+     <div id="ebA" ${md==='a'?'':'hidden'} class="ebm">
+      <div class="ebq"><span>Quantidade a adicionar em cada numeração</span><input name="qtd" type="number" min="1" inputmode="numeric" placeholder="0" data-eb="q" autocomplete="off"><div class="ebp">${[5,10,20,50,100].map(v=>`<button type="button" data-act="ebSet" data-v="${v}">${v}</button>`).join('')}</div></div>
+      <div class="ebh"><span class="t" id="ebCnt">Escolha as numerações</span><span class="l"><button type="button" data-act="ebAll" data-v="1">Todas</button><button type="button" data-act="ebAll" data-v="2">Com estoque</button><button type="button" data-act="ebAll" data-v="0">Limpar</button></span></div>
+      <div class="ebg">${SZ.map(n=>`<label class="ebc"><input type="checkbox" name="n" value="${n}" data-eb="c" data-cur="${cur(n)}"><b>${n}</b><span class="sub">${cur(n)?ni(cur(n)):'·'}</span></label>`).join('')}</div></div>
+     <div id="ebT" ${md==='t'?'':'hidden'} class="ebm">
+      <div class="ebh"><span class="t">Digite quanto entra em cada numeração. As vazias ficam como estão.</span><span class="l"><button type="button" data-act="ebClr">Limpar</button></span></div>
+      <div class="ebg t">${SZ.map(n=>`<label class="ebi"><span class="r"><b>${n}</b><span class="sub" data-sub>${cur(n)?ni(cur(n)):'·'}</span></span><input name="q${n}" type="number" min="0" inputmode="numeric" placeholder="0" data-eb="t" data-cur="${cur(n)}" autocomplete="off"></label>`).join('')}</div></div>
+     <div class="ebs" id="ebSum"></div></div>`,'Adicionar',fd=>{
+      const mode=String(fd.get('mode')),items=[];
+      if(mode==='t')szDesc().forEach(n=>{const v=parseInt(fd.get('q'+n))||0;if(v>0)items.push([n,v])});
+      else{const q=parseInt(fd.get('qtd'))||0;if(q<1){toast('Informe a quantidade a adicionar.');return false}fd.getAll('n').map(Number).forEach(n=>items.push([n,q]))}
+      if(!items.length){toast(mode==='t'?'Digite a quantidade em pelo menos uma numeração.':'Marque pelo menos uma numeração.');return false}
+      ui.ebMode=mode;
+      const b=ui.eb,R2=estoqueCalc([unAtual()]),m2=R2[b.e][b.p],c2=m2&&m2.get(corKey(b.c));let tot=0;
+      items.forEach(([n,v])=>{salvaEst(b.p,b.c,n,b.e,(c2?valEst(c2,n):0)+v,true);tot+=v});
+      commit('Entrada de '+ni(tot)+' peça'+(tot>1?'s':'')+' em '+((prodDe(b.p)||{}).nome||'')+' '+b.c+' ('+items.length+' numeraç'+(items.length>1?'ões':'ão')+').',true);
     },true);
+    ebPrev();const f=$('#mf input[data-eb=q]');if(f&&md==='a')f.focus();
   },
+  ebMode(d){const f=$('#mf');if(!f)return;f.querySelector('input[name=mode]').value=d.v;$('#ebA').hidden=d.v!=='a';$('#ebT').hidden=d.v!=='t';
+    f.querySelectorAll('.ebmode button').forEach(b=>b.classList.toggle('on',b.dataset.v===d.v));ebPrev();
+    const i=d.v==='a'?f.querySelector('input[data-eb=q]'):f.querySelector('input[data-eb=t]');if(i)i.focus()},
+  ebSet(d){const i=$('#mf input[data-eb=q]');if(i){i.value=d.v;i.focus()}ebPrev()},
+  ebClr(){document.querySelectorAll('#mf input[data-eb=t]').forEach(i=>i.value='');ebPrev()},
   ebAll(d){document.querySelectorAll('#mf input[data-eb=c]').forEach(i=>{i.checked=d.v==='1'||(d.v==='2'&&+i.dataset.cur>0)});ebPrev()},
   estDelCor(d){
     const R=estoqueCalc([unAtual()]),m=R[d.e][+d.p],c=m&&m.get(corKey(d.c));if(!c)return;
@@ -1682,9 +1733,20 @@ Object.assign(A,{
 });
 
 function ebPrev(){
-  const f=$('#mf');if(!f)return;const q=parseInt((f.querySelector('input[data-eb=q]')||{}).value)||0;
-  f.querySelectorAll('.ebc').forEach(l=>{const i=l.querySelector('input'),w=l.querySelector('.nw');l.classList.toggle('on',i.checked);w.textContent=(i.checked&&q>0)?'→ '+ni(+i.dataset.cur+q):''});
+  const f=$('#mf');if(!f||!f.querySelector('input[name=mode]'))return;
+  const t=f.querySelector('input[name=mode]').value==='t',sm=$('#ebSum');let n=0,tot=0;
+  if(t){
+    f.querySelectorAll('.ebi').forEach(l=>{const i=l.querySelector('input'),w=l.querySelector('[data-sub]'),c=+i.dataset.cur,v=parseInt(i.value)||0;l.classList.toggle('on',v>0);if(v>0){n++;tot+=v}w.textContent=v>0?ni(c)+' → '+ni(c+v):(c?ni(c):'·')});
+    if(sm)sm.innerHTML=n?'Vai entrar <b>+'+ni(tot)+' peça'+(tot>1?'s':'')+'</b> em '+n+' numeraç'+(n>1?'ões':'ão'):'Nada digitado ainda';
+  }else{
+    const q=parseInt((f.querySelector('input[data-eb=q]')||{}).value)||0;
+    f.querySelectorAll('.ebc').forEach(l=>{const i=l.querySelector('input'),w=l.querySelector('.sub'),c=+i.dataset.cur;l.classList.toggle('on',i.checked);if(i.checked)n++;w.textContent=(i.checked&&q>0)?'→ '+ni(c+q):(c?ni(c):'·')});
+    const ct=$('#ebCnt');if(ct)ct.textContent=n?n+' numeraç'+(n>1?'ões selecionadas':'ão selecionada'):'Escolha as numerações';
+    if(sm)sm.innerHTML=(n&&q>0)?'Vai entrar <b>+'+ni(q*n)+' peça'+(q*n>1?'s':'')+'</b> no estoque':(q>0?'Agora marque as numerações':'Digite a quantidade e marque as numerações');
+  }
 }
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.matches||!e.target.matches('#mf input[data-eb=t]'))return;
+  const L=[...document.querySelectorAll('#mf input[data-eb=t]')],i=L.indexOf(e.target);if(L[i+1]){e.preventDefault();L[i+1].focus()}});
 document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#mf [data-eb]'))ebPrev()});
 document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#mf [data-eb]'))ebPrev()});
 Object.assign(A,{osModelo(){baixarModelo()},osExport(){osExportForm()},osChk(d){document.querySelectorAll('#mf input[name=o]').forEach(i=>i.checked=d.v==='1')},osImport(){const i=$('#osFile');if(i)i.click()}});
